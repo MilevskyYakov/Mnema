@@ -44,9 +44,13 @@ def test_whisper_backend_maps_segments_to_transcript_contract(tmp_path: Path) ->
     assert [word.text for word in transcription.segments[0].words] == ["привет", "мир"]
 
 
-def test_whisper_backend_requires_dependency_when_model_not_injected(tmp_path: Path) -> None:
+def test_whisper_backend_requires_dependency_when_model_not_injected(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     media_file = tmp_path / "sample.wav"
     media_file.write_bytes(b"wav")
+    # Isolate from the machine's whisper cache: this test covers a missing package only.
+    monkeypatch.setattr("mnema.asr.whisper_backend.ensure_whisper_model_ready", lambda _name: None)
 
     backend = WhisperBackend(model=None, model_name="tiny", loader=lambda _: None)
 
