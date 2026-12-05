@@ -418,6 +418,8 @@ npm run build
 npm run e2e
 ```
 
+[Checks workflow](.github/workflows/checks.yml) запускает pytest, mypy, frontend unit/build/e2e и Rust fmt/clippy/test на каждый PR и push в `main`. Ruff пока не входит в CI: в коде есть накопленные стилевые замечания. CI не собирает и не запускает packaged app; app-first приёмку это не заменяет.
+
 Последние команды выполняются после одного перехода в `frontend/`. `npm run e2e` — Playwright browser checks с mocked API, не native app smoke. Для low-level `npm run tauri:build` нужны уже подготовленные resources/signing; полный platform build и outputs описаны [выше](#сборка-desktop-app).
 
 App-first acceptance требует запуска текущего packaged artifact и проверки UI вместе с его backend; build, CLI/API и browser PASS записываются отдельно. [Test plan](docs/test-plan.md) задаёт desktop smoke и native gates. Для docs-only diff достаточно сверки команд/ссылок/allowlist и `git diff --check`; app suites не запускаются только ради текста.
