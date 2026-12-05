@@ -138,15 +138,29 @@ quit_app() {
 stop_orphaned_backends() {
   local pid=""
   local parent_pid=""
+  local orphans=()
 
+  # The sidecar runs as `python - <site-packages> --config ... serve ... --app-data-dir ...`.
   while IFS= read -r pid; do
     [ -n "$pid" ] || continue
     parent_pid="$(ps -p "$pid" -o ppid= | tr -d ' ' || true)"
     if [ "$parent_pid" = "1" ]; then
       echo "Stopping orphaned backend process $pid..."
       kill "$pid" >/dev/null 2>&1 || true
+      orphans+=("$pid")
     fi
-  done < <(pgrep -f '(mnema|transcribe_doc)\.cli\.main.*--app-data-dir .*local\.(mnema|transcribe-doc)' || true)
+  done < <(pgrep -f ' serve --host 127\.0\.0\.1 .*--app-data-dir .*local\.(mnema|transcribe-doc)' || true)
+
+  for pid in ${orphans[@]+"${orphans[@]}"}; do
+    for _ in {1..10}; do
+      kill -0 "$pid" >/dev/null 2>&1 || break
+      sleep 0.5
+    done
+    if kill -0 "$pid" >/dev/null 2>&1; then
+      echo "Backend process $pid ignored SIGTERM; forcing stop..."
+      kill -9 "$pid" >/dev/null 2>&1 || true
+    fi
+  done
 }
 
 while [ "$#" -gt 0 ]; do

@@ -20,6 +20,7 @@ interface BatchSessionPanelProps {
   needsFileReattach: boolean;
   canSubmit: boolean;
   isSubmitting: boolean;
+  notice: string | null;
   onTitleChange: (value: string) => void;
   onChooseCommonOutput: () => void;
   onChooseItemOutput: () => void;
@@ -37,6 +38,7 @@ export function BatchSessionPanel({
   needsFileReattach,
   canSubmit,
   isSubmitting,
+  notice,
   onTitleChange,
   onChooseCommonOutput,
   onChooseItemOutput,
@@ -92,6 +94,7 @@ export function BatchSessionPanel({
                   />
                 </label>
               )}
+              {notice && <p className="notice" role="alert">{notice}</p>}
               <div className="setup-actions">
                 <span className="model-caption">{currentItem.status === "failed" ? "Повторится только этот файл" : "После запуска откроется следующий файл"}</span>
                 <button className="primary-button" disabled={!canSubmit || !outputDirectory} type="submit">

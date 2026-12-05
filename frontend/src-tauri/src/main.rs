@@ -2,8 +2,8 @@ mod backend;
 mod commands;
 mod settings;
 
-use backend::start_backend;
-use tauri::Manager;
+use backend::{start_backend, BackendState};
+use tauri::{Manager, RunEvent};
 
 fn main() {
     tauri::Builder::default()
@@ -30,6 +30,13 @@ fn main() {
             commands::set_autosave_markdown_dir,
             commands::set_default_model
         ])
-        .run(tauri::generate_context!())
-        .expect("error while running Mnema");
+        .build(tauri::generate_context!())
+        .expect("error while building Mnema")
+        .run(|app, event| {
+            if let RunEvent::Exit = event {
+                if let Some(state) = app.try_state::<BackendState>() {
+                    state.shutdown();
+                }
+            }
+        });
 }

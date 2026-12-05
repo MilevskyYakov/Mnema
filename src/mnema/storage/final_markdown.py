@@ -142,7 +142,7 @@ def validate_final_markdown_dir(value: str | Path) -> Path:
     try:
         resolved = path.resolve(strict=True)
     except FileNotFoundError as error:
-        raise ValueError("Папка сохранения не найдена") from error
+        raise ValueError(f"Папка сохранения не найдена: {path}. Выберите другую папку.") from error
     if not resolved.is_dir():
         raise ValueError("Путь сохранения должен быть папкой")
     return resolved

@@ -65,15 +65,22 @@ pub(crate) struct BackendState {
 
 impl Drop for BackendState {
     fn drop(&mut self) {
+        self.shutdown();
+    }
+}
+
+impl BackendState {
+    /// Stops the app-owned backend. Tauri exits the process without dropping
+    /// managed state, so the app calls this explicitly on `RunEvent::Exit`.
+    pub(crate) fn shutdown(&self) {
         if let Ok(mut runtime) = self.runtime.lock() {
+            runtime.generation += 1;
             if let Some(mut process) = runtime.child.take() {
                 stop_child(&mut process);
             }
         }
     }
-}
 
-impl BackendState {
     pub(crate) fn api_base_url(&self) -> String {
         self.runtime
             .lock()
@@ -606,6 +613,28 @@ mod tests {
         assert_eq!(runtime.generation, 2);
         drop(runtime);
         drop(state);
+        fs::remove_dir_all(root).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn shutdown_kills_and_reaps_running_child() {
+        let root = unique_temp_dir("shutdown");
+        let sidecar = write_sidecar(&root, "exec sleep 30");
+        let state = test_state(&root, sidecar);
+
+        state.spawn_backend();
+        let pid = state.runtime.lock().unwrap().child.as_ref().unwrap().id();
+        state.shutdown();
+
+        assert!(state.runtime.lock().unwrap().child.is_none());
+        let alive = std::process::Command::new("kill")
+            .args(["-0", &pid.to_string()])
+            .stderr(std::process::Stdio::null())
+            .status()
+            .unwrap()
+            .success();
+        assert!(!alive, "backend process {pid} survived shutdown");
         fs::remove_dir_all(root).unwrap();
     }
 

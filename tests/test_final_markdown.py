@@ -1,11 +1,14 @@
 from pathlib import Path
 
+import pytest
+
 from mnema.storage.final_markdown import (
     inspect_saved_final_markdown,
     safe_filename_stem,
     save_final_markdown,
     sync_saved_markdown_metadata,
     title_derived_markdown_filename,
+    validate_final_markdown_dir,
 )
 
 
@@ -74,3 +77,12 @@ def test_save_final_markdown_rejects_unsafe_destination(tmp_path: Path) -> None:
         assert str(error) == 'Папка сохранения должна иметь абсолютный путь'
     else:
         raise AssertionError('relative destination must be rejected')
+
+
+def test_missing_destination_names_folder_and_next_step(tmp_path: Path) -> None:
+    missing = tmp_path / 'archived' / 'inbox'
+
+    with pytest.raises(ValueError) as error:
+        validate_final_markdown_dir(str(missing))
+
+    assert str(error.value) == f'Папка сохранения не найдена: {missing}. Выберите другую папку.'
