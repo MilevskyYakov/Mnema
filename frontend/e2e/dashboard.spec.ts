@@ -100,8 +100,9 @@ test("launch, selected file, history, result and settings keep one workspace sta
   await page.getByRole("button", { name: /Стратегическая встреча/ }).last().click();
 
   await expect(page.getByRole("heading", { name: "Стратегическая встреча" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Открыть Markdown" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Показать в Finder" })).toBeVisible();
+  // Native file actions are desktop-only; the browser dashboard must not offer them.
+  await expect(page.getByRole("button", { name: "Открыть Markdown" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Показать в Finder" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Транскрипция" })).toBeVisible();
   await expect(page.getByText("Реплика 5")).toBeVisible();
   await page.setViewportSize({ width: 1440, height: 900 });
