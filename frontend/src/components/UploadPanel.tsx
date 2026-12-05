@@ -32,6 +32,7 @@ interface UploadPanelProps {
   isDragActive: boolean;
   isTauri: boolean;
   mediaFilename: string | null;
+  notice: string | null;
   outputDirectory: string | null;
   selectedModelIsReady: boolean;
   selectedModelStatusText: string;
@@ -54,6 +55,7 @@ export function UploadPanel({
   isDragActive,
   isTauri,
   mediaFilename,
+  notice,
   outputDirectory,
   selectedModelIsReady,
   selectedModelStatusText,
@@ -98,6 +100,7 @@ export function UploadPanel({
       </div>
 
       {uploadError && <p className="inline-error" role="alert">{uploadError}</p>}
+      {notice && <p className="notice" role="alert">{notice}</p>}
 
       {hasSelection && (
         <section className="file-setup">

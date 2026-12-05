@@ -392,6 +392,7 @@ export function App() {
     setBatchSelections([]);
     setTranscriptionTitle("");
     setUploadError(null);
+    setNotice(null);
     setJobOutputDirectory(autosaveMarkdownDir);
   }
 
@@ -480,6 +481,7 @@ export function App() {
       setIsModelsOpen(true);
       return;
     }
+    setNotice(null);
     setIsSubmitting(true);
     try {
       if (isManagedApp) await requestNotificationPermission();
@@ -524,6 +526,7 @@ export function App() {
       setNotice("Файл недоступен после перезапуска browser-режима. Подключите файлы повторно.");
       return;
     }
+    setNotice(null);
     setIsSubmitting(true);
     try {
       if (isManagedApp) await requestNotificationPermission();
@@ -638,7 +641,10 @@ export function App() {
       if (!selected && !isManagedApp) {
         selected = window.prompt("Папка для этой транскрипции", jobOutputDirectory ?? autosaveMarkdownDir ?? "");
       }
-      if (selected) setJobOutputDirectory(selected);
+      if (selected) {
+        setJobOutputDirectory(selected);
+        setNotice(null);
+      }
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Не удалось выбрать папку сохранения");
     }
@@ -876,6 +882,7 @@ export function App() {
             isDragActive={isWorkspaceDragActive}
             isTauri={isManagedApp}
             mediaFilename={mediaSelection?.name ?? null}
+            notice={notice}
             outputDirectory={jobOutputDirectory}
             selectedModelIsReady={selectedModelIsReady}
             selectedModelStatusText={selectedModelStatusText}
@@ -895,6 +902,7 @@ export function App() {
             canSubmit={Boolean(selectedBatchItem && (selectedBatchItem.input_path || batchSelections[selectedBatchItem.position - 1]?.file) && !titleValidationMessage(transcriptionTitle) && selectedModelIsReady && !isSubmitting)}
             currentItem={selectedBatchItem}
             isSubmitting={isSubmitting}
+            notice={notice}
             needsFileReattach={Boolean(selectedBatchItem && !selectedBatchItem.input_path && !batchSelections[selectedBatchItem.position - 1]?.file)}
             outputDirectory={jobOutputDirectory}
             session={selectedBatchSession}
