@@ -1,11 +1,11 @@
 # Plans
 
-Исторический milestone-план: стадии и предположения ниже относятся к первоначальной разработке, не к текущему stack/build/readiness. Для текущей задачи используйте [AGENTS](../AGENTS.md), [README build/run](../README.md#сборка-desktop-app) и [test plan](test-plan.md); release/QA очередь ведётся в [#78](https://github.com/MilevskyYakov/Mnema/issues/78). Полезные требования и stop-and-fix критерии ниже сохраняются, старые этапы не запускаются автоматически.
+Исторический milestone-план: стадии и предположения ниже относятся к первоначальной разработке, не к текущему stack/build/readiness. Для текущей задачи используйте [AGENTS](../AGENTS.md), [README build/run](DEVELOPMENT.md#сборка-desktop-app) и [test plan](test-plan.md); release/QA очередь ведётся в [#78](https://github.com/MilevskyYakov/Mnema/issues/78). Полезные требования и stop-and-fix критерии ниже сохраняются, старые этапы не запускаются автоматически.
 
 ## Source
 - Task: построить план разработки локального macOS mini-service для транскрибации аудио/видео с diarization
 - Canonical input: `task.md`, `README.md`, `decisions.md`, `acceptance_checklist.md`
-- Текущий repo context и stack: [README](../README.md#app-и-frontend).
+- Текущий repo context и stack: [README](DEVELOPMENT.md#app-и-frontend).
 - Last updated: 2026-04-18
 
 ## Execution Analysis
@@ -278,7 +278,7 @@ cd frontend
 npm run build
 ```
 
-Текущая desktop validation: [platform packaging prerequisites и outputs](../README.md#сборка-desktop-app), затем [packaged app-first smoke](test-plan.md#end-to-end--smoke). Прямой `tauri:build` без подготовленного runtime не заменяет этот путь. Supporting CLI/API smoke с существующими fixtures и ограничениями side effects — в [command matrix](test-plan.md#command-matrix).
+Текущая desktop validation: [platform packaging prerequisites и outputs](DEVELOPMENT.md#сборка-desktop-app), затем [packaged app-first smoke](test-plan.md#end-to-end--smoke). Прямой `tauri:build` без подготовленного runtime не заменяет этот путь. Supporting CLI/API smoke с существующими fixtures и ограничениями side effects — в [command matrix](test-plan.md#command-matrix).
 
 ### Known Risks
 - Без минимального набора sample fixtures тесты будут слишком тяжёлыми и нестабильными.

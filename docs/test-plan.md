@@ -2,7 +2,7 @@
 
 ## Source
 - Task: проверить packaged desktop app для транскрибации с diarization; primary macOS Apple Silicon, дополнительный target Windows 11 x64.
-- Current build/run source: [README](../README.md#сборка-desktop-app), [npm scripts](../frontend/package.json), [Tauri config](../frontend/src-tauri/tauri.conf.json), [Python manifest](../pyproject.toml).
+- Current build/run source: [README](DEVELOPMENT.md#сборка-desktop-app), [npm scripts](../frontend/package.json), [Tauri config](../frontend/src-tauri/tauri.conf.json), [Python manifest](../pyproject.toml).
 - Repo context: Python 3.11+ pipeline и stdlib HTTP API, React/TypeScript/Vite UI, Rust/Tauri v2 shell с app-owned backend.
 - [Plans](plans.md) и [status](status.md) сохраняют прежний milestone/evidence контекст, не текущую readiness. Release/QA координация — [#78](https://github.com/MilevskyYakov/Mnema/issues/78); Windows device acceptance — [#84](https://github.com/MilevskyYakov/Mnema/issues/84).
 - Last updated: 2026-09-16 (docs alignment; не новый app smoke).
@@ -17,7 +17,7 @@
 - Frontend: Node.js/npm и dev dependencies; Playwright browser установлен для `npm run e2e`. [Playwright config](../frontend/playwright.config.ts) запускает Vite на `127.0.0.1:5173` и может переиспользовать сервер: убедиться, что это сервер нужного checkout. Текущие [E2E tests](../frontend/e2e/dashboard.spec.ts) mock-ают API.
 - macOS build: `aarch64-apple-darwin`, Rust/Cargo, Xcode Command Line Tools/SDK, Node/npm, Python 3.11, media tools в PATH и signing environment для updater artifacts.
 - Windows build/runtime: нативная Windows 11 x64, `x86_64-pc-windows-msvc`, Python launcher `py -3.11`, Node/npm, Rust/MSVC, C++ Build Tools/Windows SDK, WebView2 и signing environment. Windows CI на `windows-2025` не равен device acceptance.
-- Точные command chains, prerequisites и outputs — в [README](../README.md#сборка-desktop-app); keys и release gates — в [updater runbook](mac-updater.md). До запуска проверить disk/network side effects: packaging устанавливает зависимости и пишет в checkout, ASR может скачать модель, CLI пишет output/tmp, Windows `-Smoke` устанавливает и удаляет app. Использовать task-owned checkout/тестовый OS-профиль и отдельные output/temp/app data; не чистить пользовательские модели/историю.
+- Точные command chains, prerequisites и outputs — в [README](DEVELOPMENT.md#сборка-desktop-app); keys и release gates — в [updater runbook](mac-updater.md). До запуска проверить disk/network side effects: packaging устанавливает зависимости и пишет в checkout, ASR может скачать модель, CLI пишет output/tmp, Windows `-Smoke` устанавливает и удаляет app. Использовать task-owned checkout/тестовый OS-профиль и отдельные output/temp/app data; не чистить пользовательские модели/историю.
 
 ## Test Levels
 
@@ -119,7 +119,7 @@ python -m mnema.cli.main --config configs/lightweight_test.yaml run sample_data/
 python -m mnema.cli.main serve --host 127.0.0.1 --port 8765
 ```
 
-`serve` — длительно работающий dev server, его запускают в отдельном терминале и останавливают после smoke. App-first smoke не использует этот вручную поднятый backend. Frontend/native build команды и side effects не дублируются: [README](../README.md#сборка-desktop-app), [acceptance gates](#acceptance-gates).
+`serve` — длительно работающий dev server, его запускают в отдельном терминале и останавливают после smoke. App-first smoke не использует этот вручную поднятый backend. Frontend/native build команды и side effects не дублируются: [README](DEVELOPMENT.md#сборка-desktop-app), [acceptance gates](#acceptance-gates).
 
 ## Open Risks
 - Stack уже реализован; контрактные tests с fake backends не доказывают качество реальной ASR/diarization или запуск packaged runtime.
