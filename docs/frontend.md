@@ -1,6 +1,6 @@
 # Frontend Plan
 
-This is the initial frontend-slice plan, not current build instructions or release readiness. Current app flow and stack are described in [README](../README.md#app-и-frontend); use its [platform packaging instructions](../README.md#сборка-desktop-app) and the [test plan](test-plan.md) for validation. Initial-slice exclusions and milestone order below are historical, not a reason to remove shipped batch/updater behavior or reintroduce participant hints.
+This is the initial frontend-slice plan, not current build instructions or release readiness. Current app flow and stack are described in [README](DEVELOPMENT.md#app-и-frontend); use its [platform packaging instructions](DEVELOPMENT.md#сборка-desktop-app) and the [test plan](test-plan.md) for validation. Initial-slice exclusions and milestone order below are historical, not a reason to remove shipped batch/updater behavior or reintroduce participant hints.
 
 ## Goal
 

@@ -32,7 +32,7 @@ Then copy only the generated public key into `frontend/src-tauri/tauri.conf.json
 
 ## Local/staging signed build
 
-Prepare the platform toolchain/runtime prerequisites from [README](../README.md#сборка-desktop-app) first. Packaging builds artifacts; it does not install or publish them. Signing, local installation, native smoke, and public rollout require their own authorized scope. Do not run these commands for a docs-only check.
+Prepare the platform toolchain/runtime prerequisites from [README](DEVELOPMENT.md#сборка-desktop-app) first. Packaging builds artifacts; it does not install or publish them. Signing, local installation, native smoke, and public rollout require their own authorized scope. Do not run these commands for a docs-only check.
 
 ```bash
 cd frontend
